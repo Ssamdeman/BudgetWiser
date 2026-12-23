@@ -1,12 +1,17 @@
 //src/components/log-expenses-form.tsx 
 "use client";
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { logExpenseAction } from '@/app/actions';
-import { expenseCategories, expensePurchaseTypes, expenseSchema } from '@/lib/types';
+import { expenseCategories, expensePurchaseTypes, expenseSchema, type BudgetViewData } from '@/lib/types';
+import { ConfettiBurst } from '@/components/ui/confetti-burst';
+import {
+  ExpenseCapNotification,
+  type LoggedExpenseSummary,
+} from '@/components/expense-cap-notification';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -69,6 +74,11 @@ const purchaseTypeIcons: Record<(typeof expensePurchaseTypes)[number], React.Ele
 
 export function LogExpenseForm() {
   const [isPending, startTransition] = React.useTransition();
+  const [confettiKey, setConfettiKey] = useState(0);
+  const [capCheckResult, setCapCheckResult] = useState<{
+    loggedExpense: LoggedExpenseSummary;
+    budgetData: BudgetViewData | null;
+  } | null>(null);
   const { toast } = useToast();
 
   const form = useForm<z.infer<typeof expenseSchema>>({
@@ -96,9 +106,14 @@ export function LogExpenseForm() {
       console.log('--- DEBUG DATA FROM SERVER ---', result.debugData);
       
       if (result.success) {
-        toast({
-          title: 'Success!',
-          description: result.message,
+        setConfettiKey((prev) => prev + 1);
+        setCapCheckResult({
+          loggedExpense: result.loggedExpense ?? {
+            amount: values.amount,
+            category: values.category,
+            purchaseType: values.purchaseType,
+          },
+          budgetData: result.budgetData ?? null,
         });
         form.reset();
       } else {
@@ -113,7 +128,16 @@ export function LogExpenseForm() {
 
   
   return (
-    <Card>
+    <div className="space-y-4">
+      <ConfettiBurst triggerKey={confettiKey} />
+      {capCheckResult && (
+        <ExpenseCapNotification
+          loggedExpense={capCheckResult.loggedExpense}
+          budgetData={capCheckResult.budgetData}
+          onDismiss={() => setCapCheckResult(null)}
+        />
+      )}
+      <Card>
       <CardHeader>
         <CardTitle className="text-center text-3xl font-bold tracking-tight">Log New Expense</CardTitle>
       </CardHeader>
@@ -227,5 +251,6 @@ export function LogExpenseForm() {
         </Form>
       </CardContent>
     </Card>
+    </div>
   );
 }

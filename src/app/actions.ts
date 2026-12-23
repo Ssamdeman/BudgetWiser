@@ -49,11 +49,25 @@ export async function logExpenseAction(data: z.infer<typeof expenseSchema>) {
     const { amount, category, purchaseType } = validatedData;
     await appendExpenseToSheet(amount, category, purchaseType);
 
+    let budgetData: BudgetViewData | null = null;
+    try {
+      const budgetResult = await fetchBudgetData();
+      budgetData = budgetResult.data;
+    } catch (budgetError) {
+      console.error("Error fetching budget data after logging expense:", budgetError);
+    }
+
     revalidatePath("/");
 
     return {
       success: true,
       message: "Expense logged successfully!",
+      loggedExpense: {
+        amount,
+        category,
+        purchaseType,
+      },
+      budgetData,
       debugData: validatedData
     };
   } catch (error) {
