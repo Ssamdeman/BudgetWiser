@@ -17,7 +17,7 @@ Most budgeting apps are bloated, slow, or try to "predict" your behavior with AI
 
 ## The Money Model
 
-Four tabs in one Google Sheet. Every number in the app is derived from them.
+Five tabs in one Google Sheet. Every number in the app is derived from them.
 
 | Tab | Captures | Lifecycle |
 | --- | --- | --- |
@@ -25,6 +25,7 @@ Four tabs in one Google Sheet. Every number in the app is derived from them.
 | `Income` | Money **arrived** — gross, never net | **Permanent, append-only** |
 | `Holdings` | Money **parked** — savings and investments | **Permanent, append-only** |
 | `Subscriptions` | Money **committed** — recurring obligations | **Permanent registry** — edited in place |
+| `Budget` | Monthly **plan** — total limit & category caps | **Permanent config** — edited in place |
 
 ### Logged vs Committed — the core distinction
 
@@ -47,9 +48,18 @@ Committed cost is **derived from the registry, never written as transactions.** 
 
 Log purchases in seconds — right after you buy.
 
-- Amount, category, and **mood** (Planned, Impulse, Social, Necessary, Treat)
+- Amount, category (including `Health`; historical `Utilities` records remain supported), and **mood** (Planned, Impulse, Social, Necessary, Treat)
 - Appends to the `Transactions` tab in real time
 - Mobile-optimized for on-the-go entry
+
+### 🎯 Budget Plan vs Spent
+
+Top-level `Budget` tab (`[ Data | Budget | Analysis | Subs ]`) comparing real-time spending against your monthly plan.
+
+- Reads the firm Total limit and guide category caps directly from the `Budget` tab (no hardcoded caps)
+- Computes dynamic buffer (`Total − Sum of Caps`) and surfaces un-capped category spending
+- Calculates days remaining in the month using Eastern Time (`America/New_York`)
+- Flags out-of-month `Transactions` rows with sheet row numbers so totals stay accurate
 
 ### 💵 Income Tracking
 
@@ -149,7 +159,7 @@ Historical views read from CSV masters, which contain no subscription data. Comm
 
 The app reuses a single persistent Google Sheet. The Sheet ID never changes.
 
-1. Create a Google Sheet with four tabs: `Transactions`, `Income`, `Holdings`, `Subscriptions`.
+1. Create a Google Sheet with five tabs: `Transactions`, `Income`, `Holdings`, `Subscriptions`, and `Budget`.
 2. Share it with your Service Account email (Editor access).
 3. Add the Sheet ID to your environment variables — both `.env.local` and Vercel.
 
@@ -212,5 +222,4 @@ The system only stays true if the registry does.
 ```powershell
 .\run.ps1 dev                                        # Development server
 .\run.ps1 add-data -File public\raw-data\Mar-2026.csv # Fold a month into the V2 master
-.\run.ps1 genkit                                     # Genkit process
-```w
+```

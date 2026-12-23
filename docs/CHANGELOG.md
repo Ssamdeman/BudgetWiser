@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.1] - 2026-12-23
+
+### Added
+
+- **November 2026 Data**: Added `public/raw-data/Nov-2026.csv` and folded November 2026 spending into `public/V2_master_finances-2026.csv`.
+
+### Changed
+
+- **Repository Cleanup**: Removed unused starter/scaffolding files (`Makefile`, `strcuture.txt`, `.modified`, `apphosting.yaml`, `src/ai/`, `src/lib/placeholder-images.*`), moved `project-hand-off.md` into `docs/`, and consolidated `documentation/` into `docs/money-model-and-roadmap.md`.
+- **Documentation**: Updated `README.md`, `docs/project-hand-off.md`, `docs/money-model-and-roadmap.md`, and `docs/CHANGELOG.md` to reflect the current 5-tab setup and `run.ps1` workflow.
+
 ## [0.4.0] - 2026-11-09
 
 ### Added

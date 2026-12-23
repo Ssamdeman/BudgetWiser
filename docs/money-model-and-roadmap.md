@@ -162,3 +162,15 @@ No confidence scoring, no warnings, no guessing at completeness. Just show the c
 4. Answer the current-month-only vs all-months question above.
 
 If after a month you find you aren't logging holdings movements consistently, do not build this. The equation only works when all three tabs are complete, and a confidently wrong number is worse than no number.
+
+
+---
+
+## Update: Current 5-Tab Model (as of v0.4.1)
+
+In addition to `Transactions`, `Income`, and `Holdings`, the live Google Sheet now includes two more tabs:
+
+- **`Subscriptions`** (Permanent registry, edited in place): Tracks recurring committed costs (`Name | Status | Category | Cost | Cycle | Bill Day | Bank | Trial Ends | Notes | Ends`). Never log committed costs in `Transactions` — they are derived from the registry.
+- **`Budget`** (Plan & caps): Stores the monthly Total spending limit and per-category guide caps. The top-level `Budget` tab in the app compares live `Transactions` spending against these limits dynamically.
+
+Active expense categories now use **`Health`** instead of `Utilities` (historical `Utilities` rows in `V2_master_finances-2026.csv` remain supported).
